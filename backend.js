@@ -93,11 +93,11 @@
       var code = Math.random().toString(36).slice(2, 8).toUpperCase();
       fs.doc('orgs/' + code).set({ ownerUid: u.uid, createdAt: Date.now() })
         .then(function () { return fs.doc('users/' + u.uid).set({ orgId: code, role: 'director', empId: '' }); })
-        .then(function () { route(u); }).catch(function () { msg = 'Не удалось создать компанию'; showProfile(); });
+        .then(function () { route(u); }).catch(function (e) { msg = 'Ошибка: ' + (e && e.code ? e.code : e); showProfile(); });
     } else {
       var c = v('code').toUpperCase(); if (!c) { msg = 'Введите код'; showProfile(); return; }
       fs.doc('users/' + u.uid).set({ orgId: c, role: 'employee', empId: '' })
-        .then(function () { route(u); }).catch(function () { msg = 'Неверный код компании'; showProfile(); });
+        .then(function () { route(u); }).catch(function (e) { msg = 'Ошибка: ' + (e && e.code ? e.code : e); showProfile(); });
     }
   };
   function start(u, d) {
